@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Portfolio de Gouverner Bikogo — Statistique & Data Science (Université de Poitiers). Projet EVT en météorologie, analyse de données, R & Python." />
+  <title>Portfolio — Gouverner Bikogo</title>
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: rgba(255,255,255,.06);
+      --card2: rgba(255,255,255,.08);
+      --text: rgba(255,255,255,.92);
+      --muted: rgba(255,255,255,.68);
+      --line: rgba(255,255,255,.12);
+      /* Couleurs principales inspirées du costume */
+      --accent: #2f5fd0;   /* bleu costume (principal) */
+      --accent2: #5fa8ff;  /* bleu clair (lumière / ciel) */
+      --good: #4fc3a1;     /* vert doux (discret, pas agressif) */
+
+      --shadow: 0 18px 60px rgba(0,0,0,.45);
+      --radius: 22px;
+      --radius2: 16px;
+      --max: 1120px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:var(--sans);
+      color:var(--text);
+      background:
+        radial-gradient(1200px 600px at 15% 10%, rgba(41, 75, 156, 0.35), transparent 55%),
+        radial-gradient(900px 600px at 85% 15%, rgba(76, 141, 226, 0.25), transparent 55%),
+        radial-gradient(900px 600px at 55% 85%, rgba(46,229,157,.18), transparent 60%),
+        linear-gradient(180deg, #070a14 0%, var(--bg) 60%, #070a14 100%);
+      overflow-x:hidden;
+    }
+    a{color:inherit; text-decoration:none}
+    .container{max-width:var(--max); margin:0 auto; padding:26px 18px 80px}
+    .nav{
+      position:sticky; top:14px; z-index:50;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:14px;
+      padding:12px 14px;
+      border:1px solid var(--line);
+      background: rgba(10,14,28,.55);
+      backdrop-filter: blur(12px);
+      border-radius: 999px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    .brand{display:flex; gap:10px; align-items:center; min-width: 220px;}
+    .dot{
+      width:14px; height:14px; border-radius:999px;
+      background: conic-gradient(from 220deg, var(--accent), var(--accent2), var(--good), var(--accent));
+      box-shadow: 0 0 0 4px rgba(124,92,255,.15), 0 0 22px rgba(124,92,255,.35);
+    }
+    .brand strong{font-weight:750; letter-spacing:.2px}
+    .brand span{display:block; font-size:12px; color:var(--muted); margin-top:2px}
+    .navlinks{display:flex; gap:10px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .pill{
+      padding:9px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+      transition: transform .15s ease, background .15s ease, color .15s ease, border-color .15s ease;
+    }
+    .pill:hover{transform: translateY(-1px); background: rgba(255,255,255,.06); color:var(--text); border-color: rgba(255,255,255,.18)}
+    .pill.primary{
+      color: rgba(255,255,255,.95);
+      border-color: rgba(124,92,255,.35);
+      background: linear-gradient(135deg, rgba(124,92,255,.18), rgba(0,212,255,.10));
+    }
+    .hero{
+      margin-top:18px;
+      display:grid; grid-template-columns: 1.2fr .8fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .hero{grid-template-columns: 1fr; }
+      .brand{min-width:auto}
+    }
+    .card{
+      border:1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .card::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(700px 240px at 20% 0%, rgba(124,92,255,.20), transparent 45%),
+                  radial-gradient(500px 200px at 80% 0%, rgba(0,212,255,.16), transparent 45%);
+      pointer-events:none;
+    }
+    .card > *{position:relative}
+    .heroMain{padding:26px 22px}
+    h1{
+      font-size: clamp(28px, 3.8vw, 44px);
+      line-height: 1.1;
+      margin:0 0 8px;
+      letter-spacing: -.6px;
+    }
+    .subtitle{color:var(--muted); font-size:15px; line-height:1.6; margin:0 0 16px;}
+    .tags{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+    .tag{
+      font-family:var(--mono);
+      font-size:12px;
+      color: rgba(255,255,255,.86);
+      padding:7px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.03);
+    }
+    .ctaRow{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+    .btn{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:11px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.05);
+      color: rgba(255,255,255,.92);
+      font-size:14px;
+      transition: transform .15s ease, border-color .15s ease, background .15s ease;
+    }
+    .btn:hover{transform: translateY(-1px); border-color: rgba(255,255,255,.26); background: rgba(255,255,255,.08)}
+    .btn.primary{
+      border-color: rgba(124,92,255,.40);
+      background: linear-gradient(135deg, rgba(124,92,255,.22), rgba(0,212,255,.12));
+    }
+    .btn svg{width:16px; height:16px; opacity:.9}
+    .heroSide{padding:18px}
+    .profile{
+      display:flex; gap:14px; align-items:flex-start;
+      padding:16px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+    }
+    .avatar{
+      width:48px; height:48px; border-radius: 16px;
+      background: linear-gradient(135deg, rgba(124,92,255,.35), rgba(0,212,255,.25));
+      display:grid; place-items:center;
+      box-shadow: 0 10px 26px rgba(0,0,0,.35);
+      border:1px solid rgba(255,255,255,.18);
+      flex: 0 0 auto;
+    }
+    /* Image de profil */
+    .avatar img{
+      width:100%;
+      height:100%;
+      object-fit: cover;     /* évite la déformation */
+      border-radius: 16px;   /* même arrondi que l’avatar */
+     }
+ 
+    .avatar span{font-weight:800; letter-spacing:.5px}
+    .profile h2{margin:0; font-size:15px}
+    .profile p{margin:6px 0 0; color:var(--muted); font-size:13px; line-height:1.5}
+    .kpis{
+      display:grid; grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    .kpi{
+      padding:14px 14px;
+      border-radius: var(--radius2);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+    }
+    .kpi .n{font-size:18px; font-weight:850; letter-spacing:-.2px}
+    .kpi .l{color:var(--muted); font-size:12px; margin-top:4px}
+    section{margin-top:16px}
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: 1fr 1fr;
+    }
+    @media (max-width: 900px){ .grid{grid-template-columns: 1fr} }
+    .sectionCard{padding:18px 18px 16px}
+    .sectionTitle{
+      display:flex; align-items:center; justify-content:space-between; gap:12px;
+      margin-bottom:12px;
+    }
+    .sectionTitle h3{
+      margin:0;
+      font-size:16px;
+      letter-spacing:.2px;
+    }
+    .sectionTitle .hint{color:var(--muted); font-size:12px}
+    .list{margin:0; padding:0; list-style:none; display:grid; gap:10px}
+    .item{
+      padding:14px 14px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      border-radius: 16px;
+    }
+    .item strong{display:block; font-size:14px; margin-bottom:6px}
+    .item .meta{color:var(--muted); font-size:12px; margin-bottom:10px}
+    .item .bullets{margin:0; padding-left:16px; color:rgba(255,255,255,.86); font-size:13px; line-height:1.55}
+    .item .bullets li{margin:4px 0}
+    .badgeRow{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.03);
+      color: rgba(255,255,255,.86);
+      font-family: var(--mono);
+    }
+    .projectGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:14px;
+    }
+    @media (max-width: 900px){ .projectGrid{grid-template-columns: 1fr} }
+    .project{
+      padding:16px;
+      border-radius: 18px;
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      position:relative;
+      overflow:hidden;
+    }
+    .project::before{
+      content:"";
+      position:absolute; inset:-1px;
+      background: radial-gradient(520px 160px at 18% 0%, rgba(46,229,157,.12), transparent 45%),
+                  radial-gradient(520px 160px at 82% 0%, rgba(124,92,255,.14), transparent 48%);
+      pointer-events:none;
+    }
+    .project > *{position:relative}
+    .project h4{margin:0 0 8px; font-size:15px}
+    .project p{margin:0 0 10px; color:var(--muted); font-size:13px; line-height:1.6}
+    .project .mini{color:rgba(255,255,255,.86); font-size:13px; line-height:1.55; margin:0; padding-left:16px}
+    .callout{
+      margin-top:14px;
+      padding:14px 14px;
+      border-radius: 18px;
+      border:1px solid rgba(124,92,255,.28);
+      background: linear-gradient(135deg, rgba(124,92,255,.14), rgba(0,212,255,.06));
+    }
+    .callout strong{display:block; margin-bottom:6px}
+    .callout p{margin:0; color:rgba(255,255,255,.84); font-size:13px; line-height:1.6}
+    .footer{
+      margin-top:18px;
+      padding:18px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:14px; flex-wrap:wrap;
+    }
+    .footer small{color:var(--muted)}
+    .mono{font-family:var(--mono)}
+    .sep{height:1px; background:rgba(255,255,255,.10); margin:14px 0}
+    .print{margin-left:auto; opacity:.85;}
+    @media print{
+      .nav{position:static; box-shadow:none}
+      body{background:#fff; color:#111}
+      .card, .item, .project, .footer, .kpi{box-shadow:none; background:#fff; border-color:#ddd}
+      .pill, .tag, .badge, .btn{border-color:#ddd; background:#fff; color:#111}
+      .subtitle, .hint, .meta, .footer small, .project p{color:#333}
+      a{text-decoration:none}
+    }
+    /* Photo de profil élargie */
+    .profile-photo{
+    width: 140px;          /* largeur augmentée */
+    height: 160px;         /* hauteur adaptée au portrait */
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid rgba(47,95,208,.6); /* cohérent avec le costume */
+    box-shadow: 0 14px 36px rgba(0,0,0,.45);
+    flex: 0 0 auto;
+    }
+    .callout p{
+    white-space: normal;     /* autorise le texte fluide */
+    line-height: 1.6;
+    }
+    .callout p{
+     margin: 6px 0;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <header class="nav">
+      <div class="brand">
+        <div class="dot" aria-hidden="true"></div>
+        <div>
+          <strong>Gouverner BIKOGO</strong>
+          <span>Data analyse • Statistique • Modélisation — Université de Poitiers</span>
+        </div>
+      </div>
+      <nav class="navlinks" aria-label="Navigation">
+        <a class="pill" href="#projets">Projets</a>
+        <a class="pill" href="#competences">Compétences</a>
+        <a class="pill" href="#parcours">Parcours</a>
+        <a class="pill" href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main class="hero">
+      <section class="card heroMain" aria-label="Intro">
+        <h1>Portfolio — Data Analyse, Statistique & Modélisation</h1>
+        <p class="subtitle">
+Actuellement étudiant en <strong>Master 1 Statistique et Données du Vivant</strong> à l’Université de Poitiers,
+je recherche un <strong>stage à partir d' avril 2026</strong> afin de mettre en pratique mes compétences
+en <strong>analyse de données</strong>, <strong>modélisation statistique</strong> et <strong>machine learning</strong>.
+</p>
+
+<p class="subtitle">
+Je souhaite contribuer à des projets où la <strong>donnée devient un levier d’innovation</strong>,
+notamment dans les domaines de l’automobile, de l’aéronautique, de l’énergie et de l’industrie,
+de la santé (biostatistique) et du transport et de la mobilité.
+</p>
+
+        <div class="tags" role="list" aria-label="Mots-clés">
+          <div class="tags" role="list">
+            <span class="tag">R</span>
+            <span class="tag">Python</span>
+            <span class="tag">Statistique appliquée</span>
+            <span class="tag">Analyse de données</span>
+            <span class="tag">EVT</span>
+            <span class="tag">ACP</span>
+            <span class="tag">AFC</span>
+            <span class="tag">ACM</span>
+            <span class="tag">Clustering</span>
+            <span class="tag">SQL</span>
+            <span class="tag">Bases de données</span>
+        <span class="tag">Visualisation</span>
+</div>
+
+        </div>
+
+        <div class="ctaRow">
+          <a class="btn primary" href="#projets" aria-label="Voir les projets">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 7h10M7 12h10M7 17h7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            Voir mes projets
+          </a>
+          <a class="btn" href="#contact" aria-label="Me contacter">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M4 8l8 6 8-6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M6 19h12a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2Z" stroke="currentColor" stroke-width="2"/></svg>
+            Contact
+          </a>
+        
+        </div>
+
+        <div class="callout">
+        <strong>Objectifs professionnels</strong>
+       <p><strong>Court terme :</strong> Stage en Data Science / Statistique à partir d’avril 2026.</p>
+       <p style="margin-top:8px">
+       <strong>Long terme :</strong> Évoluer vers des métiers de la data science, data analyse
+       et de la modélisation appliquées à des domaines à fort impact
+       (industrie, transport, énergie, climat, santé).
+       </p>
+       </div>
+
+      </section>
+
+      <aside class="card heroSide" aria-label="Résumé">
+        <div class="profile">
+  <img class="profile-photo" src="Gouvjpg.jpg" alt="Photo de Gouverner Bikogo">
+  
+
+
+          <div>
+            <h2>Profil</h2>
+            <p>
+  Approche rigoureuse, <strong>capacité d’écoute</strong> et
+  sens de l’interprétation pour transformer les données
+  en analyses utiles et compréhensibles.
+</p>
+
+          </div>
+        </div>
+        <div class="kpis" aria-label="Indicateurs clés">
+    <div class="kpi">
+       <div class="n">R</div>
+        <div class="l">Analyse statistique, ACP, AFC, ACM, EVT, visualisation</div>
+    </div>
+
+  <div class="kpi">
+    <div class="n">EVT</div>
+    <div class="l">GEV • GPD / POT • niveaux de retour</div>
+  </div>
+
+  <div class="kpi">
+    <div class="n">Python</div>
+    <div class="l">Analyse de données, ML de base</div>
+  </div>
+
+  <div class="kpi">
+    <div class="n">SQL</div>
+    <div class="l">Bases de données, contraintes, triggers</div>
+  </div>
+  <div class="kpi">
+    <div class="n">C++</div>
+    <div class="l">Algorithmique, structures de données (bases)</div>
+  </div>
+
+  <div class="kpi">
+    <div class="n">Scilab</div>
+    <div class="l">Calcul scientifique, simulations (bases)</div>
+  </div>
+</div>
+
+        <div class="sep"></div>
+      </aside>
+    </main>
+
+    <section class="grid" id="competences" aria-label="Compétences & atouts">
+      <div class="card sectionCard">
+        <div class="sectionTitle">
+          <h3>Compétences clés</h3>
+          <div class="hint">technique & méthodologie</div>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <strong>Statistique & modélisation</strong>
+            <div class="meta">inférence • interprétation • validation</div>
+            <ul class="bullets">
+              <li>Régression linéaire et logistique, tests d’hypothèses</li>
+              <li>Analyse multivariée (ACP), classification & clustering (bases)</li>
+              <li>EVT : GEV (maxima), GPD/POT (dépassements), niveaux de retour</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Analyse de données</strong>
+            <div class="meta">de l’EDA au résultat</div>
+            <ul class="bullets">
+              <li>Nettoyage / préparation, contrôle qualité, cohérence des hypothèses</li>
+              <li>Diagnostics graphiques (QQ-plot, densités, niveaux de retour)</li>
+              <li>Synthèse : raconter l’histoire des données avec clarté</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Outils</strong>
+            <div class="meta">R • Python </div>
+            <div class="badgeRow">
+              <span class="badge">R</span>
+              <span class="badge">extRemes</span>
+              <span class="badge">POT</span>
+              <span class="badge">ggplot2</span>
+              <span class="badge">igraph</span>
+              <span class="badge">Python</span>
+              <span class="badge">pandas</span>
+              <span class="badge">scikit-learn</span>
+              <span class="badge">SQL</span>
+              <span class="badge">Excel</span>
+            </div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card sectionCard" id="parcours" aria-label="Parcours">
+        <div class="sectionTitle">
+          <h3>Parcours</h3>
+          <div class="hint">formation & expérience</div>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <strong>Master 1 — Statistique et données du vivant</strong>
+            <div class="meta">Université de Poitiers • depuis sept. 2025</div>
+            <ul class="bullets">
+              <li>Statistiques, analyse de données, modélisation et applications</li>
+              <li>Projets académiques orientés données réelles</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Licence Mathématiques — parcours Statistiques et applications</strong>
+            <div class="meta">Université de Poitiers • 2023 – 2025</div>
+            <ul class="bullets">
+              <li>Fondations en mathématiques et statistiques</li>
+              <li>Projets : données du vivant, réseaux de transport, classification</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Expérience — Préparateur de commandes (contrat étudiant)</strong>
+            <div class="meta">KRAMP France • depuis mars 2024</div>
+            <ul class="bullets">
+              <li>Suivi & traçabilité (PDA), qualité des données produits</li>
+              <li>Rigueur, cadence, travail en équipe et procédures</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="card sectionCard" id="projets" aria-label="Projets">
+      <div class="sectionTitle">
+        <h3>Projets sélectionnés</h3>
+        <div class="hint">ce que je sais faire, concrètement</div>
+      </div>
+
+      <div class="projectGrid">
+        <article class="project">
+  <h4>Analyse de données écologiques — comportements alimentaires des mésanges</h4>
+
+  <p>
+    Analyse statistique de données issues d’une étude écologique à grande échelle
+    portant sur les comportements alimentaires de mésanges en période hivernale
+    (2011–2014).
+  </p>
+
+  <ul class="mini">
+    <li>Nettoyage et structuration d’un jeu de données réel et complexe</li>
+    <li>Exploration descriptive et visualisations statistiques</li>
+    <li>Analyse en Composantes Principales (ACP)</li>
+    <li>Interprétation écologique des axes et comparaison avec la littérature scientifique</li>
+  </ul>
+
+  <div class="badgeRow">
+    <span class="badge">R</span>
+    <span class="badge">ACP</span>
+    <span class="badge">FactoMineR</span>
+    <span class="badge">ggplot2</span>
+    <span class="badge">Données du vivant</span>
+  </div>
+</article>
+
+<article class="project">
+  <h4>ACP & classification — signatures isotopiques d’espèces marines</h4>
+
+  <p>
+    Analyse multivariée de données isotopiques (δ¹³C) afin de comparer des espèces
+    marines selon leur rôle trophique et leur organisation fonctionnelle.
+  </p>
+
+  <ul class="mini">
+    <li>Prétraitement et centrage individuel des données biologiques</li>
+    <li>Analyse en Composantes Principales sans réduction</li>
+    <li>Classification non supervisée (k-means, CAH de Ward)</li>
+    <li>Discussion critique des résultats et limites méthodologiques</li>
+  </ul>
+
+  <div class="badgeRow">
+    <span class="badge">R</span>
+    <span class="badge">ACP</span>
+    <span class="badge">k-means</span>
+    <span class="badge">CAH</span>
+    <span class="badge">Écologie</span>
+  </div>
+</article>
+
+<article class="project">
+  <h4>Classification hiérarchique — fossiles de mammifères (Chine)</h4>
+
+  <p>
+    Étude comparative de régions chinoises à partir de données de présence/absence
+    de fossiles de mammifères, dans un objectif de structuration biogéographique.
+  </p>
+
+  <ul class="mini">
+    <li>Calcul de dissimilarités (indice de Simpson)</li>
+    <li>Classification hiérarchique ascendante</li>
+    <li>Analyse et interprétation de dendrogrammes</li>
+    <li>Comparaison avec des résultats scientifiques publiés</li>
+  </ul>
+
+  <div class="badgeRow">
+    <span class="badge">R</span>
+    <span class="badge">Clustering</span>
+    <span class="badge">Dendrogramme</span>
+    <span class="badge">betapart</span>
+  </div>
+</article>
+
+<article class="project">
+  <h4>Conception et implémentation d’une base de données — Commissariat de police</h4>
+
+  <p>
+    Projet académique de conception complète d’une base de données relationnelle
+    destinée à la gestion des activités d’un commissariat de police :
+    agents, personnes, plaintes, enquêtes, pièces de conviction et jugements.
+  </p>
+
+  <ul class="mini">
+    <li>Analyse du besoin et rédaction d’un <strong>cahier des charges fonctionnel</strong></li>
+    <li>Modélisation conceptuelle des données (<strong>MCD</strong>)</li>
+    <li>Passage au modèle physique et implémentation sous <strong>Oracle</strong></li>
+    <li>Création des tables avec clés primaires et étrangères</li>
+    <li>Mise en place de <strong>contraintes CHECK</strong> et de <strong>triggers</strong> pour garantir l’intégrité</li>
+    <li>Gestion de règles métier complexes (âge minimum, rôles, limites de grade, cohérence plainte/enquête)</li>
+  </ul>
+
+  <div class="badgeRow">
+    <span class="badge">SQL</span>
+    <span class="badge">Oracle</span>
+    <span class="badge">Base de données</span>
+    <span class="badge">MCD / MPD</span>
+    <span class="badge">Triggers</span>
+    <span class="badge">Contraintes</span>
+  </div>
+</article>
+        <article class="project" id="stage">
+          <h4>Stage — EVT en météorologie </h4>
+          <p>
+            Modélisation d’événements météorologiques extrêmes (précipitations) avec la théorie des valeurs extrêmes :
+            comparaison <strong>GEV</strong> (maxima par blocs) et <strong>GPD/POT</strong> (dépassements de seuil),
+            estimation de <strong>niveaux de retour</strong>, diagnostics et discussion des limites.
+          </p>
+          <ul class="mini">
+            <li>Préparation des données : maxima annuels, choix de seuil (POT)</li>
+            <li>Ajustement par maximum de vraisemblance, comparaison AIC/BIC</li>
+            <li>Diagnostics : QQ-plot, densités, return level plot</li>
+            <li>Analyse critique : hypothèses i.i.d., sensibilité au seuil, non-stationnarité</li>
+          </ul>
+          <div class="badgeRow">
+            <span class="badge">R</span><span class="badge">extRemes</span><span class="badge">POT</span><span class="badge">EVT</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h4>Analyse statistique des données du vivant</h4>
+          <p>
+            Analyse de données biologiques et expérimentales : régression, tests d’hypothèses et évaluation
+            de modèles de classification via des courbes ROC.
+          </p>
+          <ul class="mini">
+            <li>EDA, nettoyage, choix de variables</li>
+            <li>Régression linéaire, tests (Student), interprétation</li>
+            <li>ROC : sensibilité/spécificité, comparaison de modèles</li>
+          </ul>
+          <div class="badgeRow">
+            <span class="badge">R</span><span class="badge">ggplot2</span><span class="badge">Stat inférentielle</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h4>Réseaux de transport & accessibilité</h4>
+          <p>
+            Modélisation de réseaux sous forme de graphes : indicateurs de centralité, plus courts chemins
+            et visualisations cartographiques (statiques et interactives).
+          </p>
+          <ul class="mini">
+            <li>Modélisation de graphe (nœuds/arêtes), mesures de centralité</li>
+            <li>Chemins minimaux, interprétation “accessibilité”</li>
+            <li>Cartes & visualisations (leaflet)</li>
+          </ul>
+          <div class="badgeRow">
+            <span class="badge">R</span><span class="badge">igraph</span><span class="badge">leaflet</span>
+          </div>
+        </article>
+
+        <article class="project">
+          <h4>Introduction à l’apprentissage supervisé</h4>
+          <p>
+            Premiers modèles de classification : préparation des données, entraînement, évaluation
+            et analyse des performances (approche statistique).
+          </p>
+          <ul class="mini">
+            <li>Préparation (pandas), séparation train/test</li>
+            <li>Évaluation : métriques, interprétation des erreurs</li>
+            <li>Comparaison de modèles et synthèse</li>
+          </ul>
+          <div class="badgeRow">
+            <span class="badge">Python</span><span class="badge">pandas</span><span class="badge">scikit-learn</span>
+          </div>
+        </article>
+      </div>
+      <div class="callout" style="margin-top:14px">
+        <strong>Ce que j'aime </strong>
+        <p>
+    Transformer les données complexes en solutions exploitables
+    grâce à l’analyse exploratoire, la modélisation statistique
+    (ACP, régression, classification, clustering) et au machine learning.
+    </div>
+
+      <div class="callout" style="margin-top:14px">
+        <strong>Ce que je mets en avant</strong>
+        <p>
+          Une démarche complète : préparation des données → choix de méthode → validation → interprétation → limites.
+          Je privilégie des résultats expliqués clairement, pas seulement des graphiques “jolis”.
+        </p>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Qualités & langues">
+      <div class="card sectionCard">
+        <div class="sectionTitle">
+          <h3>Qualités</h3>
+          <div class="hint">en situation de travail</div>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <strong>Rigueur & précision</strong>
+            <div class="meta">qualité des données & validation</div>
+            <ul class="bullets">
+              <li>Contrôle des hypothèses, cohérence des résultats</li>
+              <li>Attention aux détails et reproductibilité</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Autonomie & esprit d’équipe</strong>
+            <div class="meta">organisation & collaboration</div>
+            <ul class="bullets">
+              <li>Avancer seul tout en communiquant l’état d’avancement</li>
+              <li>Intégration rapide dans une équipe et respect des procédures</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Communication</strong>
+            <div class="meta">expliquer simplement</div>
+            <ul class="bullets">
+              <li>Capacité à vulgariser des résultats statistiques</li>
+              <li>Synthèses courtes, orientées décisions</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card sectionCard">
+        <div class="sectionTitle">
+          <h3>Langues & centres d’intérêt</h3>
+          <div class="hint">à propos</div>
+        </div>
+        <ul class="list">
+          <li class="item">
+            <strong>Langues</strong>
+            <div class="meta">niveau actuel</div>
+            <ul class="bullets">
+              <li>Français : langue maternelle</li>
+              <li>Anglais : niveau B1 (compréhension et vocabulaire professionnel courant)</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Centres d’intérêt</strong>
+            <div class="meta">équilibre & discipline</div>
+            <ul class="bullets">
+              <li>Sport : marche</li>
+              <li>Musique : batterie et guitare basse</li>
+            </ul>
+          </li>
+          <li class="item">
+            <strong>Préférence de travail</strong>
+            <div class="meta">organisation</div>
+            <ul class="bullets">
+              <li>Projets structurés, objectifs clairs, étapes vérifiables</li>
+              <li>Documentation courte mais utile (README, résumé, limites)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer" id="contact" aria-label="Contact">
+      <div>
+        <strong>Contact</strong>
+        <div style="margin-top:8px; color:rgba(255,255,255,.86); font-size:13px; line-height:1.7">
+          <div><span class="mono">Email</span> : <a href="mailto:gouvernerbikogo@gmail.com">gouvernerbikogo@gmail.com</a></div>
+          <div><span class="mono">Localisation</span> : Poitiers (France)</div>
+          <div><span class="mono">Stage</span> : à partir d’avril 2026</div>
+        </div>
+       
+      </div>
+      <div style="text-align:right">
+        <strong class="mono">Gouverner BIKOGO</strong><br/>
+        <small>Dernière mise à jour : <span class="mono">2025-12-13</span></small><br/>
+        <small><a class="pill" href="#top" style="display:inline-block; margin-top:10px">Retour en haut ↑</a></small>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
